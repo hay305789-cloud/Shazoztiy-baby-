@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد شذوذتي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #58111a;
+      --burgundy-light: #7b1d2a;
+      --grey-bg: #26262a;
+      --grey-card: #323238;
+      --text-light: #f2f2f5;
+      --text-muted: #c8c8d0;
+      --accent: #a63a49;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, var(--grey-bg) 0%, #1c1c20 50%, #3a0d14 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .scene {
+      display: none;
+      min-height: 100vh;
+      padding: 28px 18px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+    .scene.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: rgba(50, 50, 56, 0.88);
+      border: 1px solid rgba(166, 58, 73, 0.45);
+      border-radius: 22px;
+      padding: 24px 20px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    h1, h2 { color: #fff; margin-bottom: 12px; }
+    p { color: var(--text-muted); line-height: 1.9; font-size: 1.02rem; }
+
+    .btn {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy));
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(88, 17, 26, 0.55);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: #1f1f24;
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      margin-top: 14px;
+      outline: none;
+    }
+
+    .error { color: #ff8596; font-size: 0.9rem; margin-top: 8px; min-height: 22px; }
+
+    .envelope {
+      background: var(--burgundy);
+      border: 2px solid #9e3d4c;
+      border-radius: 18px;
+      padding: 26px 20px;
+      margin-top: 14px;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+    .envelope:hover { transform: translateY(-4px); }
+    .date-badge {
+      display: inline-block;
+      background: var(--grey-bg);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .disc {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #323238 18%, #111 20%, #2a2a2e 45%, #58111a 47%, #1a1a1d 70%);
+      border: 4px solid #7b1d2a;
+      margin: 18px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 25px rgba(123, 29, 42, 0.5);
+    }
+    .disc.spinning { animation: spin 5s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .media-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .media-item {
+      background: #1f1f24;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .media-item img, .media-item video {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      max-height: 460px;
+      object-fit: cover;
+    }
+
+    .phrase {
+      margin: 22px 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffccd3;
+      text-shadow: 0 2px 10px rgba(88, 17, 26, 0.8);
+    }
+
+    .cake-box { margin: 20px auto; position: relative; width: 200px; }
+    .candles { display: flex; justify-content: center; gap: 18px; margin-bottom: 4px; }
+    .candle { width: 12px; height: 38px; background: #e8e8ee; border-radius: 6px; position: relative; }
+    .flame {
+      width: 14px; height: 22px; background: radial-gradient(circle, #fff3a1, #ff9900, #ff4500);
+      border-radius: 50% 50% 40% 40%;
+      position: absolute; top: -22px; left: -1px;
+      animation: flicker 0.25s infinite alternate;
+    }
+    .flame.off { display: none; }
+    @keyframes flicker { from { transform: scale(1); } to { transform: scale(1.12) rotate(3deg); } }
+    .cake-top { height: 38px; background: #f2d7dc; border-radius: 14px 14px 6px 6px; }
+    .cake-mid { height: 48px; background: var(--burgundy); border-radius: 4px; }
+    .cake-bot { height:
+    
